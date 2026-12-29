@@ -14,7 +14,9 @@
 //
 // This sandbox runs with no network and env_secrets: false, so the entrypoint
 // itself only copies PREDICTED.json (the signed bind-by-receipt file) from the
-// repository root (/bot) to /output/PREDICTED.json, byte for byte.
+// repository root (/bot) to /output/PREDICTED.json, byte for byte — the
+// receipt signature must survive untouched, so no parsing or reformatting.
+// main.py is the Python twin of this file; both do exactly this one copy.
 
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
